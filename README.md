@@ -3,7 +3,7 @@
 **UNMSM · FISI · Inteligencia Artificial · Prof. David Mauricio · Partes B y C**
 **Equipo 2 · Sector 23: Agroexportación**
 
-Integrantes: Carrazco Wilson (líder) · Ordinola Adrian · Quispe Paolo · Cruz Maycol
+Integrantes: Carrasco Farroñan, Wilson Oswaldo (líder, 24200008) · Cruz Gavilan, Maycol Manuel (26200336) · Ordinola Moscoso, Adrian Salvador (23200323) · Quispe Arango, Paolo Cesar (23200324)
 
 > **Tema:** Cartera de 4 proyectos de IA para que Camposol sea más exitosa frente al
 > **Fenómeno El Niño Costero 2026-2027**, alineada con su propósito ("Trabajamos el campo para mejorar vidas")

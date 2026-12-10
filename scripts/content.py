@@ -3,7 +3,14 @@
 
 TITULO = "Cartera de Proyectos de IA para CAMPOSOL: Resiliencia ante El Niño Costero 2026-2027"
 LANDING_URL = "https://wilsonocf.github.io/Examen-Final-IA/"
-INTEGRANTES = ["Carrazco Wilson (líder)", "Ordinola Adrian", "Quispe Paolo", "Cruz Maycol"]
+# (apellidos, nombres, código de matrícula, rol)
+INTEGRANTES_DET = [
+    ("Carrasco Farroñan", "Wilson Oswaldo", "24200008", "Líder"),
+    ("Cruz Gavilan", "Maycol Manuel", "26200336", "Integrante"),
+    ("Ordinola Moscoso", "Adrian Salvador", "23200323", "Integrante"),
+    ("Quispe Arango", "Paolo Cesar", "23200324", "Integrante"),
+]
+INTEGRANTES = [f"{a}, {n}" + (" (líder)" if r == "Líder" else "") for a, n, _, r in INTEGRANTES_DET]
 
 PROPOSITO = "“Trabajamos el campo para mejorar vidas” (Camposol, 2025)"
 VISION = ("“Ser el proveedor referente y de vanguardia de alimentos saludables y frescos para las "

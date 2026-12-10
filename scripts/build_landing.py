@@ -18,7 +18,7 @@ DATA = {
     "necesidades": NECESIDADES,
     "objetivos": OBJETIVOS,
     "inv": INV_TOTAL, "opex": OPEX_ANUAL, "ben": BEN_ANUAL, "rampa": [1_500_000, 4_500_000, 5_500_000],
-    "integrantes": INTEGRANTES,
+    "integrantes": INTEGRANTES_DET,
     "proposito": PROPOSITO, "vision": VISION, "mision": MISION,
     "refs": REFERENCIAS,
 }
@@ -190,7 +190,7 @@ input[type=range]{width:100%;accent-color:var(--leaf);height:4px}
 /* team / footer */
 .team{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .mem{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:var(--sh);display:flex;gap:12px;align-items:center}
-.av{width:44px;height:44px;border-radius:50%;background:var(--forest);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:Fraunces,serif}
+.av{flex-shrink:0;width:44px;height:44px;border-radius:50%;background:var(--forest);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:Fraunces,serif}
 .mem b{display:block;font-size:15px} .mem small{color:var(--mute)}
 footer{background:var(--ink);color:rgba(243,241,234,.7);padding:48px 0;font-size:13px}
 footer h4{color:#F3F1EA;font-family:Fraunces,serif;font-size:18px;margin-bottom:12px}
@@ -485,8 +485,8 @@ function renderRoi(){
 $("#pct").oninput=renderRoi; renderRoi();
 
 /* team & refs */
-$("#team").innerHTML = D.integrantes.map(n=>{const nm=n.replace(" (líder)",""); const ini=nm.split(" ").map(w=>w[0]).join("").slice(0,2);
-  return `<div class="mem"><div class="av">${ini}</div><div><b>${nm}</b><small>${n.includes("líder")?"Líder del equipo":"Integrante"}</small></div></div>`;}).join("");
+$("#team").innerHTML = D.integrantes.map(([ap,nom,cod,rol])=>{const ini=(nom[0]+ap[0]).toUpperCase();
+  return `<div class="mem"><div class="av">${ini}</div><div><b>${nom.split(" ")[0]} ${ap}</b><small>${rol==="Líder"?"Líder del equipo":"Integrante"}</small><small style="display:block">Código ${cod}</small></div></div>`;}).join("");
 $("#refs").innerHTML = D.refs.map(r=>{const m=r.match(/(https?:\/\/\S+)$/); return `<li>${m?r.replace(m[1],`<a href="${m[1]}" target="_blank" rel="noopener">${m[1].replace(/^https?:\/\//,"").slice(0,48)}…</a>`):r}</li>`;}).join("");
 
 /* reveal on scroll */

@@ -105,25 +105,53 @@ def page_number_footer():
 page_number_footer()
 
 # ---------------- CARÁTULA ----------------
-para("UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS", 14, True, align="c", before=30, after=2)
-para("Facultad de Ingeniería de Sistemas e Informática", 13, True, align="c", after=40)
-para("Curso: Inteligencia Artificial — Semestre 2026-II", 12, align="c", after=4)
-para("Prof. David Mauricio", 12, align="c", after=50)
-para("CARTERA DE PROYECTOS DE INTELIGENCIA ARTIFICIAL PARA CAMPOSOL", 16, True, align="c", after=6, color=GREEN)
-para("Resiliencia ante El Niño Costero 2026-2027", 14, True, italic=True, align="c", after=50)
-para("Equipo 2 — Sector: Agroexportación", 12, True, align="c", after=12)
-para("Integrantes:", 12, True, align="c", after=2)
-for n in INTEGRANTES:
-    para(n, 12, align="c", after=0)
+def rule(p, color="1B5E20", sz=12):
+    pPr = p._p.get_or_add_pPr(); bd = OxmlElement("w:pBdr"); b = OxmlElement("w:bottom")
+    for k, v in (("val", "single"), ("sz", str(sz)), ("space", "6"), ("color", color)): b.set(qn("w:" + k), v)
+    bd.append(b); pPr.append(bd)
+
+para("UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS", 15, True, align="c", before=10, after=0)
+para("Universidad del Perú, Decana de América", 10.5, italic=True, align="c", after=2)
+rule(para("Facultad de Ingeniería de Sistemas e Informática", 12.5, True, align="c", after=26))
+para("Asignatura: Inteligencia Artificial", 12, align="c", after=0)
+para("Docente: Prof. David Mauricio", 12, align="c", after=0)
+para("Semestre académico 2026-II", 12, align="c", after=40)
+para("CARTERA DE PROYECTOS DE INTELIGENCIA ARTIFICIAL PARA CAMPOSOL", 17, True, align="c", after=4, color=GREEN)
+para("Resiliencia ante El Niño Costero 2026-2027", 14, True, italic=True, align="c", after=36)
+para("EQUIPO 2  ·  SECTOR AGROEXPORTACIÓN", 11.5, True, align="c", after=8, color=GREEN)
+
+def cover_team():
+    t = doc.add_table(rows=1, cols=3); t.alignment = WD_TABLE_ALIGNMENT.CENTER
+    tblPr = t._tbl.tblPr; bd = OxmlElement("w:tblBorders")
+    for edge, sz in (("top", "12"), ("bottom", "12"), ("insideH", "4")):
+        e = OxmlElement("w:" + edge)
+        for k, v in (("val", "single"), ("sz", sz), ("space", "0"), ("color", "1B5E20" if sz == "12" else "BFBFBF")): e.set(qn("w:" + k), v)
+        bd.append(e)
+    tblPr.append(bd)
+    widths = (Cm(8.2), Cm(3.0), Cm(2.6))
+    def fill(cells, vals, bold=False, head=False):
+        for i, v in enumerate(vals):
+            c = cells[i]; c.width = widths[i]; c.text = ""
+            p = c.paragraphs[0]; p.paragraph_format.line_spacing = 1.0
+            p.paragraph_format.space_before = Pt(3); p.paragraph_format.space_after = Pt(3)
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT if i == 0 else WD_ALIGN_PARAGRAPH.CENTER
+            set_font(p.add_run(v), 10 if head else 11, bold or head)
+            if head: shade(c, "E8F0E9")
+    fill(t.rows[0].cells, ("Apellidos y nombres", "Código", "Rol"), head=True)
+    for a, n, cod, rol in INTEGRANTES_DET:
+        fill(t.add_row().cells, (f"{a}, {n}", cod, rol), bold=(rol == "Líder"))
+    t.autofit = False
+
+cover_team()
 # QR hacia la versión interactiva de la cartera (GitHub Pages)
 import segno
 QR_PNG = os.path.join(os.path.dirname(__file__), "..", "entregables", "landing", "qr.png")
 segno.make(LANDING_URL, error="m").save(QR_PNG, scale=10, border=2, dark="#123B2A")
 qp = doc.add_paragraph(); qp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-qp.paragraph_format.space_before = Pt(26); qp.paragraph_format.space_after = Pt(0)
+qp.paragraph_format.space_before = Pt(22); qp.paragraph_format.space_after = Pt(0)
 qp.add_run().add_picture(QR_PNG, width=Cm(3.0))
 para("Versión interactiva: " + LANDING_URL.replace("https://", ""), 10, italic=True, align="c", after=0, color=GREEN)
-para("Lima, diciembre de 2026", 12, align="c", before=18)
+para("Lima, Perú — diciembre de 2026", 12, align="c", before=14)
 doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 
 # ---------------- RESUMEN ----------------
