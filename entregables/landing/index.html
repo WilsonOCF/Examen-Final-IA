@@ -42,7 +42,8 @@ nav ul a{text-decoration:none;color:var(--ink2)} nav ul a:hover{color:var(--leaf
 .pill{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:500;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
 .pill b{color:#FFB59C}
 .pill{flex-wrap:wrap;max-width:100%}
-body{overflow-x:hidden}
+html,body{overflow-x:hidden;max-width:100%}
+@supports (overflow:clip){html,body{overflow-x:clip}}
 .hero h1{font-size:clamp(36px,6vw,66px);max-width:880px;margin:22px 0 18px}
 .hero h1 em{font-style:italic;color:#FFB59C}
 .hero p.lead{font-size:clamp(16px,2vw,19px);max-width:640px;color:rgba(243,241,234,.78)}
@@ -84,6 +85,7 @@ body{overflow-x:hidden}
 .ptab.on{border-color:var(--c);box-shadow:var(--sh);background:linear-gradient(0deg,var(--card),var(--card)),var(--card)}
 .pdetail{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:32px;display:grid;grid-template-columns:1.35fr 1fr;gap:32px;animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pdetail>div,.sim>div,.roi>div{min-width:0}
 .pdetail h3{font-size:28px}
 .pdetail .tech{display:inline-block;margin:10px 0 18px;font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;background:var(--leaf2);color:var(--forest)}
 .blk{margin-bottom:14px} .blk b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
@@ -138,6 +140,7 @@ input[type=range]{width:100%;accent-color:var(--leaf);height:4px}
 .grid.focus .cell{opacity:.18} .grid.focus .cell.f{opacity:1}
 .gfoot{display:grid;grid-template-columns:150px repeat(11,minmax(52px,1fr));gap:4px;margin-top:6px;min-width:760px}
 .gfoot div{text-align:center;font-size:12px;color:var(--leaf);font-weight:700}
+.gridM{display:none}
 .legend{display:flex;gap:18px;font-size:13px;color:var(--mute);margin-top:16px;flex-wrap:wrap}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
 
@@ -185,6 +188,56 @@ footer li{margin-bottom:6px;break-inside:avoid;word-break:break-word}
   footer ol{columns:1}
   section{padding:64px 0}
 }
+
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  section{padding:56px 0}
+  .hero{padding:64px 0 56px}
+  .hero h1{font-size:34px}
+  .cta .btn{flex:1;justify-content:center}
+  .kpis{margin-top:36px}
+  .kpi{padding:16px}
+  .kpi .v{font-size:24px;white-space:nowrap}
+  .kpi .l{font-size:12px}
+  .sec-h{margin-bottom:28px}
+  .sec-h p{font-size:15.5px}
+  .ctx{grid-template-columns:1fr 1fr;gap:12px}
+  .stat{padding:18px 16px}
+  .stat .v{font-size:28px;white-space:nowrap}
+  .stat p{font-size:13px}
+  .quote{font-size:17px;padding:18px 20px}
+  .step{min-height:0;padding:14px 12px}
+  .step:hover,.step.on{transform:none}
+  .ptabs{flex-direction:column}
+  .ptab{min-width:0;padding:14px 16px}
+  .ptab .nm{font-size:18px}
+  .pdetail{padding:20px 18px;gap:18px;border-radius:14px}
+  .pdetail h3{font-size:24px}
+  .money{gap:8px}
+  .money div{padding:10px 8px}
+  .money .v{font-size:15px}
+  .tag{font-size:11.5px}
+  table{font-size:13px}
+  .panel{padding:20px 18px}
+  .bar{grid-template-columns:104px 1fr 42px;gap:8px}
+  .bar .sc{font-size:16px}
+  .cov{padding:18px 14px;overflow:visible}
+  .grid,.gfoot{display:none}
+  .gridM{display:grid;grid-template-columns:minmax(0,1fr) repeat(5,38px);gap:4px}
+  .gridM .gh{font-size:10.5px;padding:4px 0}
+  .gridM .gr{font-size:12.5px;font-weight:500;cursor:default;padding-left:0}
+  .gridM .cell{height:30px;border-radius:6px}
+  .gantt{padding:18px 14px;overflow:visible}
+  .gg{min-width:0;grid-template-columns:minmax(0,1fr) repeat(6,26px);gap:6px 3px}
+  .gg .t{font-size:12.5px;line-height:1.25}
+  .gg .q{font-size:8.5px;white-space:nowrap;letter-spacing:-.02em}
+  .gg .b{height:16px;border-radius:4px}
+  .roi .big{font-size:48px}
+  .chart{height:170px;gap:10px}
+  .team{grid-template-columns:1fr}
+  footer ol{padding-left:16px}
+}
+@media (hover:none){.btn:hover,.step:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -279,10 +332,11 @@ footer li{margin-bottom:6px;break-inside:avoid;word-break:break-word}
 <section id="cobertura"><div class="wrap">
   <div class="sec-h reveal"><span class="eyebrow">05 · Características de éxito</span>
     <h2>Las 11 características, cubiertas</h2>
-    <p>Cada proyecto impulsa varias características de una empresa exitosa. Pasa el cursor sobre un proyecto para resaltar su aporte.</p></div>
+    <p>Cada proyecto impulsa varias características de una empresa exitosa. En computadora, pasa el cursor sobre un proyecto para resaltar su aporte.</p></div>
   <div class="cov reveal">
     <div class="grid" id="grid"></div>
     <div class="gfoot" id="gfoot"></div>
+    <div class="gridM" id="gridM"></div>
     <div class="legend"><span><i style="background:var(--leaf)"></i>Impacto alto</span><span><i style="background:#9CC5A9"></i>Impacto medio</span><span><i style="background:#F1EEE6"></i>Sin impacto directo</span></div>
   </div>
 </div></section>
@@ -435,6 +489,9 @@ rows.forEach(r=>{const lab = r.startsWith("P") ? r+" "+D.proyectos.find(p=>p.id=
     return `<div class="cell l${v}" data-r="${r}" data-c="${c}" title="${lab} → ${CN[c]}: ${v===2?"impacto alto":v===1?"impacto medio":"sin impacto directo"}"></div>`;}).join("");});
 $("#grid").innerHTML = g;
 $("#gfoot").innerHTML = `<div style="text-align:left;color:var(--mute);font-weight:600">Cubierta</div>` + codes.map(c=>rows.some(r=>D.cobertura[r][c])?"<div>✓</div>":"<div style='color:var(--heat)'>✗</div>").join("");
+const short = r => r.startsWith("P") ? r : "Hub";
+$("#gridM").innerHTML = `<div></div>` + rows.map(r=>`<div class="gh">${short(r)}</div>`).join("") +
+  codes.map(c=>`<div class="gr">${c} ${CN[c]}</div>` + rows.map(r=>{const v=D.cobertura[r][c]||0;return `<div class="cell l${v}"></div>`;}).join("")).join("");
 const grid=$("#grid");
 grid.querySelectorAll(".gr").forEach(e=>{e.onmouseenter=()=>{grid.classList.add("focus");grid.querySelectorAll(`.cell[data-r="${e.dataset.r}"]`).forEach(c=>c.classList.add("f"));};
   e.onmouseleave=()=>{grid.classList.remove("focus");grid.querySelectorAll(".cell.f").forEach(c=>c.classList.remove("f"));};});
