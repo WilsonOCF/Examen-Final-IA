@@ -107,11 +107,11 @@ page_number_footer()
 # ---------------- CARÁTULA ----------------
 para("UNIVERSIDAD NACIONAL MAYOR DE SAN MARCOS", 14, True, align="c", before=30, after=2)
 para("Facultad de Ingeniería de Sistemas e Informática", 13, True, align="c", after=40)
-para("Inteligencia Artificial — Examen Final 2026.2 — Partes B y C", 12, align="c", after=4)
+para("Curso: Inteligencia Artificial — Semestre 2026-II", 12, align="c", after=4)
 para("Prof. David Mauricio", 12, align="c", after=50)
 para("CARTERA DE PROYECTOS DE INTELIGENCIA ARTIFICIAL PARA CAMPOSOL", 16, True, align="c", after=6, color=GREEN)
 para("Resiliencia ante El Niño Costero 2026-2027", 14, True, italic=True, align="c", after=50)
-para("Equipo N.° 2 — Sector Empresarial N.° 23: Agroexportación", 12, True, align="c", after=12)
+para("Equipo 2 — Sector: Agroexportación", 12, True, align="c", after=12)
 para("Integrantes:", 12, True, align="c", after=2)
 for n in INTEGRANTES:
     para(n, 12, align="c", after=0)
@@ -134,14 +134,14 @@ h1("I. Hoja de Ruta (Ruta Metodológica)")
 para("La cartera se obtuvo aplicando la siguiente secuencia; la salida de cada paso es la entrada del siguiente.",
      align="j")
 pasos = ["1. Análisis del sector", "2. Identificación de la empresa", "3. Levantamiento de necesidades",
-         "4. Mapeo con Tabla 1", "5. Selección de tecnologías IA", "6. Priorización", "7. Formulación de la cartera"]
+         "4. Mapeo con características de éxito", "5. Selección de tecnologías IA", "6. Priorización", "7. Formulación de la cartera"]
 t = doc.add_table(rows=1, cols=7); t.style = "Table Grid"; t.alignment = WD_TABLE_ALIGNMENT.CENTER
 for i, s in enumerate(pasos):
     c = t.rows[0].cells[i]; c.text = ""; shade(c, SHADE if i % 2 == 0 else "E8F5E9")
     p = c.paragraphs[0]; p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.line_spacing = 1.0; p.paragraph_format.space_after = Pt(0)
     set_font(p.add_run(s), 9, True)
-para("Figura 1. Ruta metodológica seguida por el equipo.", 9, italic=True, align="c", after=4, spacing=1.0)
+para("Figura 1. Ruta metodológica para la formulación de la cartera.", 9, italic=True, align="c", after=4, spacing=1.0)
 
 # I.1
 h2("I.1 Análisis del sector")
@@ -167,11 +167,10 @@ rich([("Camposol es una agroexportadora peruana integrada verticalmente (campo, 
        "inicial: el programa InnovAcción con Google (Agraria.pe, 2025) y un data center modular de Huawei.", False)])
 rich([("Propósito: ", True), (PROPOSITO + ".", False)], after=1)
 rich([("Visión: ", True), (VISION + ".", False)], after=1)
-rich([("Misión (formulada por el equipo", True), (" a partir del propósito y la visión publicados, ya que no se halló un "
-      "enunciado oficial vigente", False), ("): ", True), (MISION + ".", False)])
+rich([("Misión propuesta", True), (" (elaborada a partir del propósito y la visión corporativos publicados)", False), (": ", True), (MISION + ".", False)])
 table(["Cód.", "Objetivo estratégico", "Indicador", "Vínculo con propósito / visión"],
       [o for o in OBJETIVOS], widths=[1.2, 6.0, 4.4, 4.4], center_cols=(0,),
-      caption="Tabla 2. Objetivos estratégicos de Camposol (formulados por el equipo)")
+      caption="Tabla 2. Objetivos estratégicos propuestos para Camposol")
 
 # I.3
 h2("I.3 Levantamiento de necesidades")
@@ -183,7 +182,7 @@ table(["N.°", "Eslabón", "Situación actual (brecha)", "Situación deseada", "
 
 # I.4
 h2("I.4 Mapeo con las características de éxito")
-para("Cada necesidad se relacionó con las once características de una empresa exitosa del examen (C1 a C11). "
+para("Cada necesidad se relacionó con las once características de una empresa exitosa (C1 a C11). "
      "● indica impacto alto y ○ impacto medio.", align="j")
 codes = [c for c, _ in CARACT]
 rows = []
@@ -249,7 +248,7 @@ for p in PROYECTOS:
     rich([("Problema y relación con El Niño: ", True), (p["problema"], False)], after=1)
     rich([("Solución IA: ", True), (f"{p['tecnologia']}. " + p["solucion"], False)], after=1)
     rich([("Alineamiento: ", True), (p["alineamiento"], False)], after=1)
-    table(["Característica (Tabla 1)", "KPI", "Línea base (est.)", "Meta", "Plazo"], p["kpis"],
+    table(["Característica de éxito", "KPI", "Línea base (est.)", "Meta", "Plazo"], p["kpis"],
           widths=[3.6, 5.4, 2.6, 2.2, 2.2], center_cols=(2, 3, 4), size=9)
     rich([("Inversión y retorno (estimados): ", True),
           (f"inversión {usd(p['inversion'])}, OPEX {usd(p['opex'])}/año, beneficio {usd(p['beneficio'])}/año, "
@@ -273,10 +272,10 @@ rich([("Inversión total: ", True), (f"{usd(INV_TOTAL)} (cuatro proyectos y plat
 h2("E. Matriz de cobertura de características de éxito")
 rows = [[k] + [{2: "●", 1: "○"}.get(v.get(c, 0), "") for c in codes] for k, v in COBERTURA.items()]
 table(["Proyecto"] + codes, rows, widths=[2.6] + [1.22] * 11, center_cols=tuple(range(1, 12)), size=9,
-      caption="Tabla 9. Cobertura de la cartera sobre las 11 características (Tabla 1 del examen)")
+      caption="Tabla 9. Cobertura de la cartera sobre las 11 características de una empresa exitosa")
 
 h2("F. Gobierno de la cartera")
-bullet(" bajo la Vicepresidencia de Transformación, Innovación y Nuevos Negocios, con un tablero mensual de los KPIs de la Tabla 1.", "PMO de IA")
+bullet(" bajo la Vicepresidencia de Transformación, Innovación y Nuevos Negocios, con un tablero mensual de los KPIs de las características de éxito.", "PMO de IA")
 bullet(" (gerencias agrícola, comercial, TI y finanzas) que revisa avance, valor capturado y reasignación de presupuesto.", "Comité de cartera trimestral")
 bullet(": auditoría de sesgo y explicabilidad (SHAP) para el 100 % de los modelos, protección de datos (Ley 29733) y decisión final humana.", "Comité de ética y datos")
 bullet(": monitoreo de deriva de modelos y reentrenamiento por campaña.", "MLOps")
