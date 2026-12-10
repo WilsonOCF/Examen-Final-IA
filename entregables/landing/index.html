@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cartera de IA para Camposol · Resiliencia ante El Niño</title>
+<style>
+:root{--dg:#1B5E20;--g:#43A047;--or:#F57C00;--lg:#E8F5E9;--tx:#263238}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,Segoe UI,Roboto,sans-serif;color:var(--tx);line-height:1.55;background:#FAFBF9}
+.wrap{max-width:1150px;margin:auto;padding:0 22px}
+nav{position:sticky;top:0;background:rgba(27,94,32,.96);color:#fff;z-index:9}nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-size:.92rem;opacity:.9}nav b{letter-spacing:.5px}
+.hero{background:linear-gradient(135deg,#1B5E20 0%,#2E7D32 55%,#F57C00 140%);color:#fff;padding:80px 0 70px}
+.hero h1{font-size:clamp(2rem,4.5vw,3.3rem);line-height:1.12;max-width:850px}.hero p.lead{font-size:1.2rem;opacity:.92;margin:18px 0 34px;max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:20px}
+.stat b{display:block;font-size:2.4rem;color:#FFCC80}.stat span{font-size:.95rem}
+section{padding:64px 0}h2{font-size:2rem;color:var(--dg);margin-bottom:8px}.sub{color:#607D8B;margin-bottom:28px}
+.prob{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.pb{background:#fff;border-left:5px solid var(--or);border-radius:10px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.pb h4{color:var(--dg);margin-bottom:6px}
+.id{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.idc{background:var(--lg);border-radius:14px;padding:22px}
+.idc h4{color:var(--g);text-transform:uppercase;font-size:.8rem;letter-spacing:1px}.idc p{font-size:1.05rem;margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:20px}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;border-top:6px solid var(--c);padding:22px;box-shadow:0 4px 18px rgba(0,0,0,.07);cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 26px rgba(0,0,0,.1)}
+.ch{display:flex;gap:14px;align-items:flex-start}.ic{font-size:2rem}.ch h3{color:var(--c);font-size:1.35rem}.ch p{color:#546E7A}
+.hz{margin-left:auto;background:var(--c);color:#fff;border-radius:20px;padding:3px 12px;font-size:.8rem;font-weight:700;white-space:nowrap}
+.tags{margin:14px 0 8px}.tag{display:inline-block;background:var(--lg);color:var(--dg);border-radius:12px;padding:2px 10px;font-size:.78rem;margin:3px 4px 0 0}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.88rem;color:#455A64;font-weight:600}
+.more{max-height:0;overflow:hidden;transition:max-height .4s}.card.open .more{max-height:1200px;margin-top:14px}
+.more p{margin:8px 0;font-size:.93rem}.more table{width:100%;border-collapse:collapse;font-size:.85rem;margin:10px 0}
+.more th{background:var(--dg);color:#fff;padding:6px;text-align:left}.more td{border-bottom:1px solid #eee;padding:6px}
+.small{font-size:.8rem!important;color:#78909C}.hint{text-align:right;font-size:.8rem;color:var(--c);margin-top:8px}.card.open .hint{display:none}
+.plat{margin-top:20px;background:var(--dg);color:#fff;border-radius:14px;padding:20px 24px}
+.gantt{display:grid;grid-template-columns:minmax(200px,2.3fr) repeat(6,1fr);gap:6px;align-items:center;overflow-x:auto}
+.gh{background:var(--dg);color:#fff;text-align:center;border-radius:6px;padding:6px;font-weight:700;font-size:.85rem}
+.gl{font-size:.92rem}.gc{height:26px;border-radius:6px;background:#ECEFF1}.gc.on{background:linear-gradient(90deg,var(--g),var(--or))}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:28px}
+.k{background:#fff;border-radius:14px;padding:20px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.06)}.k b{font-size:1.9rem;color:var(--or);display:block}
+.cov{overflow-x:auto}.cov table{border-collapse:collapse;width:100%;background:#fff;border-radius:12px;overflow:hidden}
+.cov th{background:var(--dg);color:#fff;padding:9px}.cov td{text-align:center;padding:9px;border-bottom:1px solid #eee;font-size:1.1rem}
+.cov td:first-child{text-align:left;font-weight:600;font-size:.92rem}.d2{color:var(--dg);background:#C8E6C9}.d1{color:var(--g);background:#F1F8E9}
+.legend{font-size:.82rem;color:#607D8B;margin-top:10px}
+footer{background:#102A12;color:#C8E6C9;padding:30px 0;font-size:.9rem}footer .note{color:#FFCC80;margin-top:6px}
+</style></head><body>
+<nav><div class="wrap"><b>🌱 Cartera IA · Camposol</b><div><a href="#desafio">Desafío</a><a href="#proyectos">Proyectos</a><a href="#ruta">Hoja de ruta</a><a href="#impacto">Impacto</a></div></div></nav>
+<header class="hero"><div class="wrap">
+<h1>De reaccionar a anticipar: IA para que Camposol resista El Niño 2026-2027</h1>
+<p class="lead">Cartera de 4 proyectos de inteligencia artificial alineados con el propósito “Trabajamos el campo para mejorar vidas”, que cubren las 11 características de una empresa exitosa.</p>
+<div class="stats"><div class="stat"><b>63 %</b><span>probabilidad de un El Niño “muy fuerte” (NOAA)</span></div>
+<div class="stat"><b>−4.4 %</b><span>proyección de exportación de arándano 2026-27 (Proarándanos)</span></div>
+<div class="stat"><b>US$ 2.30 M</b><span>inversión estimada en 18 meses</span></div>
+<div class="stat"><b>348 %</b><span>ROI estimado a 3 años</span></div></div>
+</div></header>
+
+<section id="desafio"><div class="wrap"><h2>El desafío</h2><p class="sub">El Niño Costero amenaza al principal exportador de arándano del Perú</p>
+<div class="prob"><div class="pb"><h4>El Niño Costero 2026-27</h4><p>Alerta ENFEN desde feb-2026; NOAA: 63 % de probabilidad de evento “muy fuerte” (nov-ene)</p></div><div class="pb"><h4>Menor oferta de arándano</h4><p>Proarándanos (oct-2026): 366 mil t, −4.4 % vs. 2025-26, pese a +15 % de área; en 2023 la caída fue −24 %</p></div><div class="pb"><h4>Plagas</h4><p>El calor favorece la mosca de la fruta; ADEX exige continuidad del control fitosanitario</p></div><div class="pb"><h4>Agua y calor</h4><p>Senamhi: estrés térmico en palta Hass en Lambayeque y La Libertad</p></div><div class="pb"><h4>Mercado y logística</h4><p>Aranceles de EE. UU., precios volátiles, infraestructura deficiente en el norte</p></div></div>
+<div class="id" style="margin-top:28px"><div class="idc"><h4>Propósito</h4><p>“Trabajamos el campo para mejorar vidas” (Camposol, 2025)</p></div><div class="idc"><h4>Visión</h4><p>“Ser el proveedor referente y de vanguardia de alimentos saludables y frescos para las familias del mundo” (Camposol, 2021)</p></div></div>
+</div></section>
+
+<section id="proyectos" style="background:#F1F8E9"><div class="wrap"><h2>La cartera de proyectos</h2><p class="sub">Priorizados por impacto (40 %), costo, tiempo y complejidad (20 % c/u). Haz clic en cada tarjeta.</p>
+<div class="cards">
+<article class="card" style="--c:#F57C00" onclick="this.classList.toggle('open')">
+  <div class="ch"><span class="ic">🌡️</span><div><h3>AgroClima-IA</h3><p>Alerta temprana de El Niño y pronóstico de cosecha</p></div><span class="hz">H1</span></div>
+  <div class="tags"><span class="tag">C10 Resiliencia</span><span class="tag">C3 Agilidad</span><span class="tag">C5 Modernidad</span><span class="tag">C4 Innovación</span><span class="tag">C1 Rentabilidad</span></div>
+  <div class="meta"><span>LightGBM + Temporal Fusion Transformer</span><span>US$ 450 mil · ROI ≈ 311 %</span></div>
+  <div class="more">
+    <p><b>Objetivo:</b> Reducir a ≤10 % el error del pronóstico semanal de cosecha por lote y anticipar con 4-12 semanas los riesgos térmicos de El Niño en todos los fundos de La Libertad y Piura antes de diciembre de 2027.</p>
+    <p><b>Problema:</b> El Niño 2026-27 adelanta o reduce cosechas (uvas de Piura con ~2 meses de adelanto; arándano con −4.4 % nacional). Sin pronóstico confiable se pierden ventanas comerciales y se sobredimensionan recursos (N1).</p>
+    <p><b>Solución IA:</b> Entrada: índices ENFEN/NOAA (Niño 1+2), clima SENAMHI y estaciones propias, fenología y rendimiento histórico por lote. Salida: pronóstico kg/ha por lote y semana, y alertas de riesgo térmico con recomendaciones (mallas, riego de enfriamiento, poda). Usuarios: gerencia agrícola, planeamiento y comercial.</p>
+    <p><b>Alineamiento:</b> OE1 y OE5. Protege la producción y el empleo rural (propósito “mejorar vidas”) y hace a Camposol “de vanguardia” (visión).</p>
+    <table><tr><th>Característica</th><th>KPI</th><th>Base</th><th>Meta</th></tr><tr><td>C10 Resiliencia</td><td>Tiempo de respuesta ante alerta climática</td><td>10 días</td><td><b>3 días</b></td></tr><tr><td>C3 Agilidad</td><td>Velocidad de replanificación de cosecha</td><td>7 días</td><td><b>24 h</b></td></tr><tr><td>C5 Modernidad</td><td>Error de pronóstico de cosecha (MAPE)</td><td>25 %</td><td><b>≤ 10 %</b></td></tr><tr><td>C1 Rentabilidad</td><td>Volumen exportable rescatado</td><td>0 t</td><td><b>300 t/año</b></td></tr></table>
+    <p class="small">Cifras estimadas por el equipo. Supuesto: Volumen en riesgo ≈ 7,500 t (15 % de 50 mil t, estimación del CEO); se rescata el 4 % (300 t) a US$ 5,000/t ≈ US$ 1.5 M/año.</p>
+  </div>
+  <div class="hint">Clic para ver el detalle ▾</div>
+</article>
+<article class="card" style="--c:#43A047" onclick="this.classList.toggle('open')">
+  <div class="ch"><span class="ic">💧</span><div><h3>RiegoSmart</h3><p>Riego de precisión contra el estrés hídrico y térmico</p></div><span class="hz">H2</span></div>
+  <div class="tags"><span class="tag">C6 Sostenibilidad</span><span class="tag">C2 Eficiencia</span><span class="tag">C10 Resiliencia</span><span class="tag">C1 Rentabilidad</span></div>
+  <div class="meta"><span>IoT + Sentinel-2 (NDVI/NDWI) + XGBoost</span><span>US$ 600 mil · ROI ≈ 130 %</span></div>
+  <div class="more">
+    <p><b>Objetivo:</b> Reducir 20 % el consumo de agua por tonelada y 15 % la energía de bombeo en 2,000 ha piloto de arándano y palta hacia junio de 2028, sin pérdida de rendimiento.</p>
+    <p><b>Problema:</b> El calor de El Niño eleva la evapotranspiración; el riego por calendario genera estrés o desperdicio. Senamhi alerta estrés térmico en palta Hass en el norte (N2).</p>
+    <p><b>Solución IA:</b> Entrada: sensores de humedad de suelo (LoRaWAN), índices NDVI/NDWI de Sentinel-2, clima y caudal. Salida: lámina de riego recomendada por sector y día, y mapa de estrés. Usuarios: jefes de riego y agrónomos.</p>
+    <p><b>Alineamiento:</b> OE2. Cuida el agua de las comunidades del valle (propósito) y responde a exigencias ambientales de los mercados.</p>
+    <table><tr><th>Característica</th><th>KPI</th><th>Base</th><th>Meta</th></tr><tr><td>C6 Sostenibilidad</td><td>Huella hídrica (m³/t)</td><td>100 % (base 2026)</td><td><b>−20 %</b></td></tr><tr><td>C6 Sostenibilidad</td><td>Huella de carbono por bombeo (kg CO₂e/t)</td><td>100 %</td><td><b>−15 %</b></td></tr><tr><td>C2 Eficiencia</td><td>Eficiencia de aplicación de riego</td><td>70 %</td><td><b>85 %</b></td></tr><tr><td>C2 Eficiencia</td><td>Productividad (t/ha)</td><td>100 %</td><td><b>+5 %</b></td></tr></table>
+    <p class="small">Cifras estimadas por el equipo. Supuesto: Ahorro de agua, energía y fertirriego más 3 % de productividad en 2,000 ha ≈ US$ 0.9 M/año.</p>
+  </div>
+  <div class="hint">Clic para ver el detalle ▾</div>
+</article>
+<article class="card" style="--c:#1B5E20" onclick="this.classList.toggle('open')">
+  <div class="ch"><span class="ic">🔬</span><div><h3>FitoVision</h3><p>Plagas (mosca de la fruta) y calidad con visión artificial</p></div><span class="hz">H1-H3</span></div>
+  <div class="tags"><span class="tag">C7 Excelencia operativa</span><span class="tag">C11 Ética y transparencia</span><span class="tag">C8 Enfoque en el cliente</span><span class="tag">C6 Sostenibilidad</span></div>
+  <div class="meta"><span>YOLOv8 + drones multiespectrales</span><span>US$ 550 mil · ROI ≈ 182 %</span></div>
+  <div class="more">
+    <p><b>Objetivo:</b> Detectar brotes de mosca de la fruta en menos de 24 h y reducir 50 % los rechazos fitosanitarios y 30 % los reclamos de calidad hacia junio de 2028.</p>
+    <p><b>Problema:</b> El calor de El Niño favorece la mosca de la fruta (ADEX); el conteo manual de trampas tarda días y la inspección en packing es variable (N3, N4).</p>
+    <p><b>Solución IA:</b> Entrada: imágenes de trampas con cámara, vuelos de drones, temperatura e imágenes de la línea de packing. Salida: conteo automático, mapa de riesgo de plaga, alertas y clasificación de defectos. Usuarios: sanidad vegetal, QA y packing.</p>
+    <p><b>Alineamiento:</b> OE3. Garantiza “alimentos saludables y frescos” (visión) y la confianza de clientes y autoridades sanitarias.</p>
+    <table><tr><th>Característica</th><th>KPI</th><th>Base</th><th>Meta</th></tr><tr><td>C7 Excelencia operativa</td><td>Tiempo de detección de brote</td><td>7 días</td><td><b>&lt; 24 h</b></td></tr><tr><td>C7 Excelencia operativa</td><td>Tasa de defectos en packing</td><td>4.0 %</td><td><b>2.5 %</b></td></tr><tr><td>C11 Ética y transparencia</td><td>Rechazos e interceptaciones fitosanitarias</td><td>100 % (base 2026)</td><td><b>−50 %</b></td></tr><tr><td>C8 Enfoque en el cliente</td><td>CSAT de clientes importadores</td><td>80</td><td><b>88</b></td></tr></table>
+    <p class="small">Cifras estimadas por el equipo. Supuesto: Menores rechazos, pérdidas por plaga y reclamos ≈ 1 % del valor exportado de las líneas piloto ≈ US$ 1.1 M/año.</p>
+  </div>
+  <div class="hint">Clic para ver el detalle ▾</div>
+</article>
+<article class="card" style="--c:#00695C" onclick="this.classList.toggle('open')">
+  <div class="ch"><span class="ic">📈</span><div><h3>MercadoIA</h3><p>Pronóstico de precios y asignación óptima de mercados</p></div><span class="hz">H2</span></div>
+  <div class="tags"><span class="tag">C1 Rentabilidad</span><span class="tag">C9 Competitividad</span><span class="tag">C8 Enfoque en el cliente</span><span class="tag">C10 Resiliencia</span><span class="tag">C3 Agilidad</span></div>
+  <div class="meta"><span>Temporal Fusion Transformer + OR-Tools (MILP)</span><span>US$ 400 mil · ROI ≈ 480 %</span></div>
+  <div class="more">
+    <p><b>Objetivo:</b> Aumentar 2 % el precio promedio realizado y 2 pp el margen bruto, con OTIF ≥ 96 %, asignando cada semana el volumen a EE. UU., UE y China hacia diciembre de 2027.</p>
+    <p><b>Problema:</b> Con El Niño cae la oferta y suben los precios (Danper); sumado a aranceles de EE. UU. y la expansión en China (+631 %), asignar volúmenes por experiencia deja valor en la mesa (N5, N6).</p>
+    <p><b>Solución IA:</b> Entrada: precios por mercado y semana, pedidos, costos logísticos, aranceles y el pronóstico de cosecha de AgroClima-IA. Salida: plan semanal de asignación por mercado, cliente y ruta, con escenarios. Usuarios: gerencia comercial y logística.</p>
+    <p><b>Alineamiento:</b> OE4. Consolida a Camposol como “proveedor referente” para las familias del mundo (visión).</p>
+    <table><tr><th>Característica</th><th>KPI</th><th>Base</th><th>Meta</th></tr><tr><td>C1 Rentabilidad</td><td>Margen bruto</td><td>Base 2026</td><td><b>+2 pp</b></td></tr><tr><td>C9 Competitividad</td><td>Crecimiento de ventas en Asia</td><td>Base 2026</td><td><b>+25 %</b></td></tr><tr><td>C8 Enfoque en el cliente</td><td>Cumplimiento de pedidos OTIF</td><td>88 %</td><td><b>96 %</b></td></tr><tr><td>C10 Resiliencia</td><td>Concentración máxima por mercado</td><td>&gt; 50 %</td><td><b>≤ 40 %</b></td></tr></table>
+    <p class="small">Cifras estimadas por el equipo. Supuesto: +2 % de precio promedio sobre ~US$ 100 M de ventas gestionadas ≈ US$ 2.0 M/año.</p>
+  </div>
+  <div class="hint">Clic para ver el detalle ▾</div>
+</article></div>
+<div class="plat"><b>Plataforma común: Camposol AgroData Hub</b>: Lakehouse en la nube (aprovechando la alianza InnovAcción con Google) con procesamiento en el borde (data center Huawei), MLOps y catálogo de datos. Habilita C4, C5 y C11. · US$ 300 mil</div>
+</div></section>
+
+<section id="ruta"><div class="wrap"><h2>Hoja de ruta 2027-2028</h2><p class="sub">H1 urgente por El Niño → H2 optimización → H3 escalamiento regional</p>
+<div class="gantt"><div></div><div class="gh">T1-27</div><div class="gh">T2-27</div><div class="gh">T3-27</div><div class="gh">T4-27</div><div class="gh">T1-28</div><div class="gh">T2-28</div><div class='gl'>AgroData Hub (plataforma)</div><div class='gc on'></div><div class='gc on'></div><div class='gc on'></div><div class='gc'></div><div class='gc'></div><div class='gc'></div><div class='gl'>P1 AgroClima-IA</div><div class='gc on'></div><div class='gc on'></div><div class='gc on'></div><div class='gc on'></div><div class='gc'></div><div class='gc'></div><div class='gl'>P3 FitoVision (piloto trampas → packing)</div><div class='gc'></div><div class='gc on'></div><div class='gc on'></div><div class='gc on'></div><div class='gc on'></div><div class='gc on'></div><div class='gl'>P4 MercadoIA</div><div class='gc'></div><div class='gc'></div><div class='gc on'></div><div class='gc on'></div><div class='gc on'></div><div class='gc'></div><div class='gl'>P2 RiegoSmart</div><div class='gc'></div><div class='gc'></div><div class='gc on'></div><div class='gc on'></div><div class='gc on'></div><div class='gc on'></div><div class='gl'>Escalamiento (Uruguay, Colombia)</div><div class='gc'></div><div class='gc'></div><div class='gc'></div><div class='gc'></div><div class='gc on'></div><div class='gc on'></div></div>
+<div class="kpis"><div class="k"><b>US$ 2.30 M</b>Inversión total (est.)</div><div class="k"><b>US$ 5.50 M</b>Beneficio anual en régimen (est.)</div>
+<div class="k"><b>348 %</b>ROI a 3 años (est.)</div><div class="k"><b>~14 meses</b>Recuperación de la inversión</div></div>
+</div></section>
+
+<section id="impacto" style="background:#F1F8E9"><div class="wrap"><h2>Impacto en las 11 características de éxito</h2><p class="sub">● impacto alto · ○ impacto medio</p>
+<div class="cov"><table><tr><th>Proyecto</th><th title='Rentabilidad'>C1</th><th title='Eficiencia'>C2</th><th title='Agilidad'>C3</th><th title='Innovación'>C4</th><th title='Modernidad'>C5</th><th title='Sostenibilidad'>C6</th><th title='Excelencia operativa'>C7</th><th title='Enfoque en el cliente'>C8</th><th title='Competitividad'>C9</th><th title='Resiliencia'>C10</th><th title='Ética y transparencia'>C11</th></tr><tr><td>P1</td><td class='d1'>○</td><td class='d0'></td><td class='d2'>●</td><td class='d2'>●</td><td class='d2'>●</td><td class='d0'></td><td class='d0'></td><td class='d0'></td><td class='d0'></td><td class='d2'>●</td><td class='d1'>○</td></tr><tr><td>P2</td><td class='d1'>○</td><td class='d2'>●</td><td class='d0'></td><td class='d0'></td><td class='d1'>○</td><td class='d2'>●</td><td class='d0'></td><td class='d0'></td><td class='d0'></td><td class='d1'>○</td><td class='d0'></td></tr><tr><td>P3</td><td class='d0'></td><td class='d1'>○</td><td class='d0'></td><td class='d0'></td><td class='d0'></td><td class='d1'>○</td><td class='d2'>●</td><td class='d2'>●</td><td class='d0'></td><td class='d1'>○</td><td class='d2'>●</td></tr><tr><td>P4</td><td class='d2'>●</td><td class='d0'></td><td class='d1'>○</td><td class='d0'></td><td class='d0'></td><td class='d0'></td><td class='d0'></td><td class='d2'>●</td><td class='d2'>●</td><td class='d1'>○</td><td class='d0'></td></tr><tr><td>AgroData Hub</td><td class='d0'></td><td class='d0'></td><td class='d0'></td><td class='d1'>○</td><td class='d2'>●</td><td class='d0'></td><td class='d0'></td><td class='d0'></td><td class='d0'></td><td class='d0'></td><td class='d2'>●</td></tr></table></div><p class="legend">C1 Rentabilidad · C2 Eficiencia · C3 Agilidad · C4 Innovación · C5 Modernidad · C6 Sostenibilidad · C7 Excelencia operativa · C8 Enfoque en el cliente · C9 Competitividad · C10 Resiliencia · C11 Ética y transparencia</p>
+</div></section>
+
+<footer><div class="wrap">Equipo 2 · Carrazco Wilson (líder) · Ordinola Adrian · Quispe Paolo · Cruz Maycol<br>UNMSM · FISI · Inteligencia Artificial 2026.2 · Prof. David Mauricio
+<div class="note">Propuesta académica, no afiliada a Camposol. Las cifras económicas son estimaciones del equipo.</div></div></footer>
+</body></html>
