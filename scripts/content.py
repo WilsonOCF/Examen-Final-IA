@@ -2,6 +2,7 @@
 """Contenido único de la cartera (lo usan el Word, el PPT y la landing)."""
 
 TITULO = "Cartera de Proyectos de IA para CAMPOSOL: Resiliencia ante El Niño Costero 2026-2027"
+LANDING_URL = "https://wilsonocf.github.io/Examen-Final-IA/"
 INTEGRANTES = ["Carrazco Wilson (líder)", "Ordinola Adrian", "Quispe Paolo", "Cruz Maycol"]
 
 PROPOSITO = "“Trabajamos el campo para mejorar vidas” (Camposol, 2025)"
@@ -229,6 +230,13 @@ COBERTURA = {
     "P4": {"C1": 2, "C3": 1, "C8": 2, "C9": 2, "C10": 1},
     "AgroData Hub": {"C4": 1, "C5": 2, "C11": 2},
 }
+
+# La lista de características de cada proyecto (Tabla 7) se deriva de COBERTURA (Tabla 9) para que coincidan:
+# primero las de impacto alto (●) y luego las de impacto medio (○), respetando el orden declarado.
+for _p in PROYECTOS:
+    _cov = COBERTURA[_p["id"]]
+    _orden = _p["caracts"] + [c for c in _cov if c not in _p["caracts"]]
+    _p["caracts"] = sorted([c for c in _orden if c in _cov], key=lambda c: -_cov[c])
 
 TRIMESTRES = ["T1-27", "T2-27", "T3-27", "T4-27", "T1-28", "T2-28"]
 GANTT = [

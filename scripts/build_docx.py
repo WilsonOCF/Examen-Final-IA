@@ -115,7 +115,15 @@ para("Equipo 2 — Sector: Agroexportación", 12, True, align="c", after=12)
 para("Integrantes:", 12, True, align="c", after=2)
 for n in INTEGRANTES:
     para(n, 12, align="c", after=0)
-para("Lima, diciembre de 2026", 12, align="c", before=70)
+# QR hacia la versión interactiva de la cartera (GitHub Pages)
+import segno
+QR_PNG = os.path.join(os.path.dirname(__file__), "..", "entregables", "landing", "qr.png")
+segno.make(LANDING_URL, error="m").save(QR_PNG, scale=10, border=2, dark="#123B2A")
+qp = doc.add_paragraph(); qp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+qp.paragraph_format.space_before = Pt(26); qp.paragraph_format.space_after = Pt(0)
+qp.add_run().add_picture(QR_PNG, width=Cm(3.0))
+para("Versión interactiva: " + LANDING_URL.replace("https://", ""), 10, italic=True, align="c", after=0, color=GREEN)
+para("Lima, diciembre de 2026", 12, align="c", before=18)
 doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 
 # ---------------- RESUMEN ----------------
